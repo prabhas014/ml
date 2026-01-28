@@ -1,0 +1,35 @@
+def add_student(name, marks):
+    with open("results.csv", "a") as file:
+        file.write(name + "," + str(marks) + "\n")
+
+
+def analyze_results():
+    total = 0
+    count = 0
+    passed = 0
+
+    with open("results.csv", "r") as file:
+        for line in file:
+            name, marks = line.strip().split(",")
+            marks = int(marks)
+
+            total += marks
+            count += 1
+
+            if marks >= 40:
+                passed += 1
+
+    average = total / count
+
+    print("Total Students:", count)
+    print("Passed:", passed)
+    print("Failed:", count - passed)
+    print("Average Marks:", average)
+
+
+# ---- USING THE FUNCTIONS ----
+add_student("Ram", 85)
+add_student("Shyam", 35)
+add_student("Geeta", 78)
+
+analyze_results()
